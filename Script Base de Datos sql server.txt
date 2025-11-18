@@ -1,0 +1,512 @@
+CREATE DATABASE UNI2
+
+USE [UNI2]
+GO
+/****** Object:  Table [dbo].[empresas]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[empresas](
+	[id_usuario] [int] NOT NULL,
+	[nombre_empresa] [varchar](100) NOT NULL,
+	[NIT] [varchar](20) NULL,
+	[direccion] [varchar](200) NULL,
+	[telefono] [varchar](20) NULL,
+	[sitio_web] [varchar](200) NULL,
+	[descripcion] [text] NULL,
+	[activo] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_usuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[NIT] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[evento_Auspisiadores]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[evento_Auspisiadores](
+	[evento_id] [int] NOT NULL,
+	[empresa_id] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[evento_id] ASC,
+	[empresa_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[evento_integrantes_externos]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[evento_integrantes_externos](
+	[evento_id] [int] NOT NULL,
+	[integrante_externo_id] [int] NOT NULL,
+	[asistencia] [bit] NULL,
+	[tipo_participante] [varchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[evento_id] ASC,
+	[integrante_externo_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[evento_patrocinadores]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[evento_patrocinadores](
+	[evento_id] [int] NOT NULL,
+	[empresa_id] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[evento_id] ASC,
+	[empresa_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Eventos]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Eventos](
+	[EventoID] [int] IDENTITY(1,1) NOT NULL,
+	[Tittulo] [varchar](200) NOT NULL,
+	[Descripcion] [text] NULL,
+	[F_Inicio] [datetime] NOT NULL,
+	[F_final] [datetime] NULL,
+	[Locacion] [varchar](250) NULL,
+	[ong_id] [int] NOT NULL,
+	[Tipo_evento] [varchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[EventoID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[integrantes_externos]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[integrantes_externos](
+	[id_usuario] [int] NOT NULL,
+	[nombres] [varchar](100) NOT NULL,
+	[apellidos] [varchar](100) NOT NULL,
+	[fecha_nacimiento] [date] NULL,
+	[Email] [varchar](100) NULL,
+	[PhoneNumber] [varchar](20) NULL,
+	[descripcion] [text] NULL,
+	[activo] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_usuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[invitado]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[invitado](
+	[invitadoid] [int] IDENTITY(1,1) NOT NULL,
+	[evento_id] [int] NOT NULL,
+	[nombre] [varchar](1) NOT NULL,
+	[numero] [int] NOT NULL,
+	[gmail] [varchar](1) NOT NULL,
+	[carnet] [varchar](1) NOT NULL,
+	[asistencia] [bit] NULL,
+	[tipo_invitado] [varchar](20) NOT NULL,
+	[activo] [bit] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[invitadoid] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[mega_evento_ongs_organizadoras]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[mega_evento_ongs_organizadoras](
+	[mega_evento_id] [int] NOT NULL,
+	[ong_id] [int] NOT NULL,
+	[rol_organizacion] [nvarchar](100) NULL,
+	[fecha_union] [datetime] NULL,
+	[activo] [bit] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[mega_evento_id] ASC,
+	[ong_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[mega_evento_participantes_externos]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[mega_evento_participantes_externos](
+	[mega_evento_id] [int] NOT NULL,
+	[integrante_externo_id] [int] NOT NULL,
+	[tipo_participacion] [nvarchar](100) NULL,
+	[habilidades_ofrecidas] [nvarchar](max) NULL,
+	[disponibilidad] [nvarchar](500) NULL,
+	[estado_participacion] [nvarchar](50) NULL,
+	[fecha_registro] [datetime] NULL,
+	[comentarios] [nvarchar](max) NULL,
+	[activo] [bit] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[mega_evento_id] ASC,
+	[integrante_externo_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[mega_evento_patrocinadores]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[mega_evento_patrocinadores](
+	[mega_evento_id] [int] NOT NULL,
+	[empresa_id] [int] NOT NULL,
+	[tipo_patrocinio] [nvarchar](100) NULL,
+	[monto_contribucion] [decimal](15, 2) NULL,
+	[tipo_contribucion] [nvarchar](100) NULL,
+	[descripcion_contribucion] [nvarchar](max) NULL,
+	[fecha_compromiso] [datetime] NULL,
+	[estado_compromiso] [nvarchar](50) NULL,
+	[activo] [bit] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[mega_evento_id] ASC,
+	[empresa_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[mega_eventos]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[mega_eventos](
+	[MegaEventoID] [int] IDENTITY(1,1) NOT NULL,
+	[titulo] [nvarchar](200) NOT NULL,
+	[descripcion] [nvarchar](max) NULL,
+	[fecha_inicio] [datetime] NOT NULL,
+	[fecha_fin] [datetime] NOT NULL,
+	[ubicacion] [nvarchar](500) NULL,
+	[fecha_creacion] [datetime] NULL,
+	[fecha_actualizacion] [datetime] NULL,
+	[activo] [bit] NULL,
+	[categoria] [nvarchar](50) NULL,
+	[ong_organizadora_principal] [int] NULL,
+	[capacidad_maxima] [int] NULL,
+	[es_publico] [bit] NOT NULL,
+	[estado] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MegaEventoID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ongs]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ongs](
+	[id_usuario] [int] NOT NULL,
+	[nombre_ong] [varchar](100) NOT NULL,
+	[NIT] [varchar](20) NULL,
+	[direccion] [varchar](200) NULL,
+	[telefono] [varchar](20) NULL,
+	[sitio_web] [varchar](200) NULL,
+	[descripcion] [text] NULL,
+	[activo] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_usuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[NIT] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[super_admins]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[super_admins](
+	[id_usuario] [int] NOT NULL,
+	[nivel_acceso] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_usuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[usuarios]    Script Date: 16/6/2025 21:17:23 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[usuarios](
+	[id_usuario] [int] IDENTITY(1,1) NOT NULL,
+	[nombre_usuario] [varchar](50) NOT NULL,
+	[correo_electronico] [varchar](100) NOT NULL,
+	[contrasena] [varchar](255) NOT NULL,
+	[fecha_registro] [datetime] NULL,
+	[tipo_usuario] [varchar](20) NOT NULL,
+	[activo] [bit] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id_usuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[correo_electronico] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[nombre_usuario] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[empresas] ADD  DEFAULT ((1)) FOR [activo]
+GO
+ALTER TABLE [dbo].[integrantes_externos] ADD  DEFAULT ((1)) FOR [activo]
+GO
+ALTER TABLE [dbo].[invitado] ADD  DEFAULT ((1)) FOR [activo]
+GO
+ALTER TABLE [dbo].[mega_evento_ongs_organizadoras] ADD  DEFAULT (getdate()) FOR [fecha_union]
+GO
+ALTER TABLE [dbo].[mega_evento_ongs_organizadoras] ADD  DEFAULT ((1)) FOR [activo]
+GO
+ALTER TABLE [dbo].[mega_evento_participantes_externos] ADD  DEFAULT ('interesado') FOR [estado_participacion]
+GO
+ALTER TABLE [dbo].[mega_evento_participantes_externos] ADD  DEFAULT (getdate()) FOR [fecha_registro]
+GO
+ALTER TABLE [dbo].[mega_evento_participantes_externos] ADD  DEFAULT ((1)) FOR [activo]
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores] ADD  DEFAULT (getdate()) FOR [fecha_compromiso]
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores] ADD  DEFAULT ('confirmado') FOR [estado_compromiso]
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores] ADD  DEFAULT ((1)) FOR [activo]
+GO
+ALTER TABLE [dbo].[mega_eventos] ADD  DEFAULT (getdate()) FOR [fecha_creacion]
+GO
+ALTER TABLE [dbo].[mega_eventos] ADD  DEFAULT (getdate()) FOR [fecha_actualizacion]
+GO
+ALTER TABLE [dbo].[mega_eventos] ADD  DEFAULT ((1)) FOR [activo]
+GO
+ALTER TABLE [dbo].[mega_eventos] ADD  DEFAULT ('social') FOR [categoria]
+GO
+ALTER TABLE [dbo].[mega_eventos] ADD  DEFAULT ((0)) FOR [es_publico]
+GO
+ALTER TABLE [dbo].[mega_eventos] ADD  DEFAULT ('planificacion') FOR [estado]
+GO
+ALTER TABLE [dbo].[ongs] ADD  DEFAULT ((1)) FOR [activo]
+GO
+ALTER TABLE [dbo].[usuarios] ADD  DEFAULT (getdate()) FOR [fecha_registro]
+GO
+ALTER TABLE [dbo].[usuarios] ADD  DEFAULT ((1)) FOR [activo]
+GO
+ALTER TABLE [dbo].[empresas]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[empresas]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[empresas]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_Auspisiadores]  WITH CHECK ADD FOREIGN KEY([empresa_id])
+REFERENCES [dbo].[empresas] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_Auspisiadores]  WITH CHECK ADD FOREIGN KEY([empresa_id])
+REFERENCES [dbo].[empresas] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_Auspisiadores]  WITH CHECK ADD FOREIGN KEY([empresa_id])
+REFERENCES [dbo].[empresas] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_Auspisiadores]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[evento_Auspisiadores]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[evento_Auspisiadores]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[evento_integrantes_externos]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[evento_integrantes_externos]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[evento_integrantes_externos]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[evento_integrantes_externos]  WITH CHECK ADD FOREIGN KEY([integrante_externo_id])
+REFERENCES [dbo].[integrantes_externos] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_integrantes_externos]  WITH CHECK ADD FOREIGN KEY([integrante_externo_id])
+REFERENCES [dbo].[integrantes_externos] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_integrantes_externos]  WITH CHECK ADD FOREIGN KEY([integrante_externo_id])
+REFERENCES [dbo].[integrantes_externos] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([empresa_id])
+REFERENCES [dbo].[empresas] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([empresa_id])
+REFERENCES [dbo].[empresas] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([empresa_id])
+REFERENCES [dbo].[empresas] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[Eventos]  WITH CHECK ADD FOREIGN KEY([ong_id])
+REFERENCES [dbo].[ongs] ([id_usuario])
+GO
+ALTER TABLE [dbo].[Eventos]  WITH CHECK ADD FOREIGN KEY([ong_id])
+REFERENCES [dbo].[ongs] ([id_usuario])
+GO
+ALTER TABLE [dbo].[Eventos]  WITH CHECK ADD FOREIGN KEY([ong_id])
+REFERENCES [dbo].[ongs] ([id_usuario])
+GO
+ALTER TABLE [dbo].[integrantes_externos]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[integrantes_externos]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[integrantes_externos]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[invitado]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[invitado]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[invitado]  WITH CHECK ADD FOREIGN KEY([evento_id])
+REFERENCES [dbo].[Eventos] ([EventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_ongs_organizadoras]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_ongs_organizadoras]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_ongs_organizadoras]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_ongs_organizadoras]  WITH CHECK ADD FOREIGN KEY([ong_id])
+REFERENCES [dbo].[ongs] ([id_usuario])
+GO
+ALTER TABLE [dbo].[mega_evento_ongs_organizadoras]  WITH CHECK ADD FOREIGN KEY([ong_id])
+REFERENCES [dbo].[ongs] ([id_usuario])
+GO
+ALTER TABLE [dbo].[mega_evento_ongs_organizadoras]  WITH CHECK ADD FOREIGN KEY([ong_id])
+REFERENCES [dbo].[ongs] ([id_usuario])
+GO
+ALTER TABLE [dbo].[mega_evento_participantes_externos]  WITH CHECK ADD FOREIGN KEY([integrante_externo_id])
+REFERENCES [dbo].[integrantes_externos] ([id_usuario])
+GO
+ALTER TABLE [dbo].[mega_evento_participantes_externos]  WITH CHECK ADD FOREIGN KEY([integrante_externo_id])
+REFERENCES [dbo].[integrantes_externos] ([id_usuario])
+GO
+ALTER TABLE [dbo].[mega_evento_participantes_externos]  WITH CHECK ADD FOREIGN KEY([integrante_externo_id])
+REFERENCES [dbo].[integrantes_externos] ([id_usuario])
+GO
+ALTER TABLE [dbo].[mega_evento_participantes_externos]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_participantes_externos]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_participantes_externos]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([empresa_id])
+REFERENCES [dbo].[empresas] ([id_usuario])
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([empresa_id])
+REFERENCES [dbo].[empresas] ([id_usuario])
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([empresa_id])
+REFERENCES [dbo].[empresas] ([id_usuario])
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[mega_evento_patrocinadores]  WITH CHECK ADD FOREIGN KEY([mega_evento_id])
+REFERENCES [dbo].[mega_eventos] ([MegaEventoID])
+GO
+ALTER TABLE [dbo].[ongs]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[ongs]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[ongs]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[ongs]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[super_admins]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[super_admins]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[super_admins]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[super_admins]  WITH CHECK ADD FOREIGN KEY([id_usuario])
+REFERENCES [dbo].[usuarios] ([id_usuario])
+GO
+ALTER TABLE [dbo].[evento_integrantes_externos]  WITH CHECK ADD  CONSTRAINT [CK_TipoParticipante] CHECK  (([tipo_participante]='ayudante' OR [tipo_participante]='participante'))
+GO
+ALTER TABLE [dbo].[evento_integrantes_externos] CHECK CONSTRAINT [CK_TipoParticipante]
+GO
+ALTER TABLE [dbo].[invitado]  WITH CHECK ADD  CONSTRAINT [CK_TipoInvitado] CHECK  (([tipo_invitado]='Organizador' OR [tipo_invitado]='Disertante' OR [tipo_invitado]='Invitado'))
+GO
+ALTER TABLE [dbo].[invitado] CHECK CONSTRAINT [CK_TipoInvitado]
+GO
+ALTER TABLE [dbo].[usuarios]  WITH CHECK ADD  CONSTRAINT [CK_TipoUsuario] CHECK  (([tipo_usuario]='Super admin' OR [tipo_usuario]='Integrante externo' OR [tipo_usuario]='ONG' OR [tipo_usuario]='Empresa'))
+GO
+ALTER TABLE [dbo].[usuarios] CHECK CONSTRAINT [CK_TipoUsuario]
+GO
